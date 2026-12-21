@@ -1,0 +1,35 @@
+name: Build Pocket Music Android APK
+on:
+  push:
+    paths:
+      - 'android/**'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build APK
+        working-directory: android
+        run: gradle assembleDebug
+      - name: Publish installable APK
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pocket-music-v1.0.0
+          name: Pocket Music Android v1.0.0
+          body: Install the APK on your Android phone. This is a debug-signed build for personal installation.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
