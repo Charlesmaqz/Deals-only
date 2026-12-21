@@ -6,3 +6,5 @@ Build locally with Java 17 and Gradle 8.9:
 `gradle assembleDebug`
 
 The GitHub Actions workflow builds a debug-signed APK and publishes it as a GitHub Release asset. The APK is intended for personal sideload installation; it is not Play Store signed.
+
+The APK release is published automatically after the GitHub Actions build completes.
